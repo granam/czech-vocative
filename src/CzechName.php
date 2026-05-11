@@ -11,7 +11,7 @@ class CzechName
      * @param boolean|null $isLastName
      * @return string Jméno v 5. pádu
      */
-    public function vocative(string $name, bool $isWoman = null, bool $isLastName = null): string
+    public function vocative(string $name, ?bool $isWoman = null, ?bool $isLastName = null): string
     {
         $name = trim($name);
         if (preg_match('~[^[:alpha:]]$~u', $name)) {
@@ -69,7 +69,7 @@ class CzechName
         );
 
         if ($match) {
-            $name = mb_substr($name, 0, -1 * mb_strlen($match));
+            $name = mb_substr($name, 0, -1 * mb_strlen((string) $match));
         }
         $name .= $suffix;
 

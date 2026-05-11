@@ -4,11 +4,12 @@ namespace Granam\Tests\CzechVocative;
 
 use Granam\CzechVocative\CzechName;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 
 class CzechNameTest extends TestCase
 {
     /** @var CzechName */
-    private $czechName;
+    private CzechName $czechName;
 
     protected function setUp(): void
     {
@@ -88,9 +89,7 @@ class CzechNameTest extends TestCase
         }
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_non_human_names()
     {
         self::assertSame('Androide', $this->czechName->vocative('android'));
@@ -98,9 +97,7 @@ class CzechNameTest extends TestCase
         self::assertSame('Apple', $this->czechName->vocative('apple'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_familiar_non_human_names()
     {
         self::assertSame('Androiďáku', $this->czechName->vocative('androiďák'));
@@ -109,17 +106,13 @@ class CzechNameTest extends TestCase
         self::assertSame('Fitnessačko', $this->czechName->vocative('fitnessačka'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_untouched_name_with_trailing_non_letter()
     {
         self::assertSame('nokia?!', $this->czechName->vocative('nokia?!'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_name_wrapped_by_white_spaces()
     {
         self::assertSame('Siemensi', $this->czechName->vocative("\n\t  siemens \n\t   "));
