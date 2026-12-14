@@ -1,16 +1,20 @@
 name: Run tests
-on: push
+on:
+  push:
+  pull_request:
+
 jobs:
   run-tests:
-    name: Run tests
+    name: Run tests on PHP ${{ matrix.version }}
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        version: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+        version: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -19,14 +23,10 @@ jobs:
           tools: composer
           coverage: none
 
-      - name: Cache composer dependencies
-        uses: actions/cache@v3
-        with:
-          path: vendor
-          key: composer-${{ matrix.version }}-${{ hashFiles('composer.lock') }}
-
       - name: Install dependencies
-        run: composer install
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
 
       - name: Run tests
         run: ./vendor/bin/phpunit
