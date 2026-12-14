@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/jaroslavtyc/granam-czech-vocative.svg?branch=master)](https://travis-ci.org/jaroslavtyc/granam-czech-vocative)
+[![Tests](https://github.com/granam/czech-vocative/actions/workflows/run-tests.yml/badge.svg)](https://github.com/granam/czech-vocative/actions/workflows/run-tests.yml)
 [![License](https://poser.pugx.org/granam/czech-vocative/license)](https://packagist.org/packages/granam/czech-vocative)
 
 
@@ -27,6 +27,8 @@ use Granam\CzechVocative\CzechName;
 $name = new CzechName();
 $name->vocative('Petr'); // 'Petře'
 $name->vocative('Novák'); // 'Nováku'
+$name->vocative('Jan Novák'); // 'Jan Nováku' - skloňuje se jen poslední slovo
+$name->vocative(''); // ''
 $name->vocative('Adriana');	// 'Adriano'
 $name->vocative('Fialová');	// 'Fialová'
 ```
@@ -94,3 +96,15 @@ $name->isMale('Nováková'); // false
 ## Kudos
 
 Tato knihovna vznikla jako reimplementace původní implementace Python knihovny Vokativ autora Michala Daniláka <https://github.com/Mimino666/vokativ/>.
+
+## Vývoj
+
+Testy běží v Dockeru na libovolné podporované verzi PHP, bez PHP na vašem stroji:
+
+```bash
+make test PHP=8.4   # jedna verze PHP
+make test-all       # PHP 7.4 až 8.5
+```
+
+Data přípon pocházejí z knihovny [vokativ](https://github.com/Mimino666/vokativ/) a znovu se stáhnou skriptem
+`src/import/import_data.sh` (potřebuje `curl`, `python3` a `php`).
