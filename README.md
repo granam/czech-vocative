@@ -102,8 +102,11 @@ Tato knihovna vznikla jako reimplementace původní implementace Python knihovny
 Testy běží v Dockeru na libovolné podporované verzi PHP, bez PHP na vašem stroji:
 
 ```bash
-make test PHP=8.4   # jedna verze PHP
-make test-all       # PHP 7.4 až 8.5
+make ci             # vše, co běží v CI: make static + make test-all
+make test PHP=8.4   # testy na jedné verzi PHP
+make test-all       # testy na PHP 7.4 až 8.5
+make static         # ECS, PHPStan a Rector (jen kontrola)
+make ecs-fix        # opraví formátování kódu
 ```
 
 Data přípon pocházejí z knihovny [vokativ](https://github.com/Mimino666/vokativ/) a znovu se stáhnou skriptem

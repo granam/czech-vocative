@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace Granam\Tests\CzechVocative;
 
@@ -7,8 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class CzechNameTest extends TestCase
 {
-    /** @var CzechName */
-    private $czechName;
+    private CzechName $czechName;
 
     protected function setUp(): void
     {
@@ -16,16 +17,15 @@ class CzechNameTest extends TestCase
         $this->czechName = new CzechName();
     }
 
-    public function testBasics()
+    public function testBasics(): void
     {
         self::assertTrue($this->czechName->isMale('Tom'));
         self::assertEquals('Tome', $this->czechName->vocative('Tom'));
         self::assertEquals('Tome', $this->czechName->vocative('toM'));
         self::assertEquals('Tome', $this->czechName->vocative('ToM'));
-        self::assertIsString($this->czechName->vocative('Tom'));
     }
 
-    public function testManFirstNames()
+    public function testManFirstNames(): void
     {
         foreach ($this->loadTests('man_first_name_tests') as [$name, $vocative]) {
             self::assertEquals($vocative, $this->czechName->vocative($name, false, false));
@@ -36,26 +36,26 @@ class CzechNameTest extends TestCase
         }
     }
 
-    private function loadTests(string $name)
+    /**
+     * @return list<array{string, string}> names and their expected vocatives
+     */
+    private function loadTests(string $name): array
     {
         $filename = __DIR__ . '/data/' . $name . '.txt';
+        $lines = file($filename, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        self::assertNotFalse($lines, "Can not read {$filename}");
 
-        $f = fopen($filename, 'rb');
         $tests = [];
-
-        while (($line = fgets($f)) !== false) {
-            $line = rtrim($line);
-            // skip empty lines
-            if ($line !== '') {
-                $tests[] = explode(' ', $line, 2);
-            }
+        foreach ($lines as $line) {
+            $pair = explode(' ', rtrim($line), 2);
+            self::assertCount(2, $pair, "Expected a name and its vocative in {$filename}: {$line}");
+            $tests[] = [$pair[0], $pair[1]];
         }
-        fclose($f);
 
         return $tests;
     }
 
-    public function testManLastNames()
+    public function testManLastNames(): void
     {
         foreach ($this->loadTests('man_last_name_tests') as [$name, $vocative]) {
             self::assertEquals($vocative, $this->czechName->vocative($name, false, true));
@@ -66,7 +66,7 @@ class CzechNameTest extends TestCase
         }
     }
 
-    public function testWomanFirstNames()
+    public function testWomanFirstNames(): void
     {
         foreach ($this->loadTests('woman_first_name_tests') as [$name, $vocative]) {
             self::assertEquals($vocative, $this->czechName->vocative($name, true, false));
@@ -77,7 +77,7 @@ class CzechNameTest extends TestCase
         }
     }
 
-    public function testWomanLastNames()
+    public function testWomanLastNames(): void
     {
         foreach ($this->loadTests('woman_last_name_tests') as [$name, $vocative]) {
             self::assertEquals($vocative, $this->czechName->vocative($name, true, true));
@@ -91,7 +91,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_vocalized_non_human_names()
+    public function I_got_vocalized_non_human_names(): void
     {
         self::assertSame('Androide', $this->czechName->vocative('android'));
         self::assertSame('Blackberry', $this->czechName->vocative('blackberry'));
@@ -101,7 +101,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_vocalized_familiar_non_human_names()
+    public function I_got_vocalized_familiar_non_human_names(): void
     {
         self::assertSame('Androiďáku', $this->czechName->vocative('androiďák'));
         self::assertSame('Androiďačko', $this->czechName->vocative('androiďačka'));
@@ -112,7 +112,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_untouched_name_with_trailing_non_letter()
+    public function I_got_untouched_name_with_trailing_non_letter(): void
     {
         self::assertSame('nokia?!', $this->czechName->vocative('nokia?!'));
     }
@@ -120,7 +120,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_vocalized_name_wrapped_by_white_spaces()
+    public function I_got_vocalized_name_wrapped_by_white_spaces(): void
     {
         self::assertSame('Siemensi', $this->czechName->vocative("\n\t  siemens \n\t   "));
     }
@@ -128,7 +128,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_empty_string_for_empty_name()
+    public function I_got_empty_string_for_empty_name(): void
     {
         self::assertSame('', $this->czechName->vocative(''));
         self::assertSame('', $this->czechName->vocative(" \n\t "));
@@ -139,7 +139,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_untouched_name_with_trailing_dot()
+    public function I_got_untouched_name_with_trailing_dot(): void
     {
         self::assertSame('Petr.', $this->czechName->vocative('Petr.'));
     }
@@ -147,7 +147,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_vocalized_name_in_title_case_whatever_case_it_came_in()
+    public function I_got_vocalized_name_in_title_case_whatever_case_it_came_in(): void
     {
         self::assertSame('Petře', $this->czechName->vocative('PETR'));
         self::assertSame('Petře', $this->czechName->vocative('pETR'));
@@ -157,7 +157,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_can_force_gender()
+    public function I_can_force_gender(): void
     {
         self::assertSame('Michale', $this->czechName->vocative('Michal', false));
         self::assertSame('Michal', $this->czechName->vocative('Michal', true));
@@ -166,7 +166,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_can_force_woman_name_to_be_first_or_last_name()
+    public function I_can_force_woman_name_to_be_first_or_last_name(): void
     {
         self::assertSame('Ivanova', $this->czechName->vocative('Ivanova'));
         self::assertSame('Ivanova', $this->czechName->vocative('Ivanova', true, true));
@@ -176,7 +176,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_only_last_word_of_full_name_vocalized()
+    public function I_got_only_last_word_of_full_name_vocalized(): void
     {
         self::assertSame('Jan Nováku', $this->czechName->vocative('Jan Novák'));
     }
@@ -184,7 +184,7 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
-    public function I_got_untouched_double_barrelled_woman_last_name()
+    public function I_got_untouched_double_barrelled_woman_last_name(): void
     {
         self::assertSame('Nováková-Dvořáková', $this->czechName->vocative('Nováková-Dvořáková'));
     }

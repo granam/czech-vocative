@@ -28,7 +28,9 @@
     "ext-mbstring": "*"
   },
   "require-dev": {
+    "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^9.6",
-    "rector/rector": "^0.14.2"
+    "rector/rector": "^2.0",
+    "symplify/easy-coding-standard": "^13.0"
   }
 }
