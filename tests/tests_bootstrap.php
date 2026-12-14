@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-require_once __DIR__ . '/../vendor/autoload.php';
+require_once (getenv('COMPOSER_VENDOR_DIR') ?: __DIR__ . '/../vendor') . '/autoload.php';
 
 error_reporting(-1);
 ini_set('display_errors', '1');
