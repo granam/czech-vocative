@@ -14,8 +14,8 @@ class CzechName
     public function vocative(string $name, ?bool $isWoman = null, ?bool $isLastName = null): string
     {
         $name = trim($name);
-        if (preg_match('~[^[:alpha:]]$~u', $name)) {
-            return $name; // name with trailing non-letter is left untouched
+        if ($name === '' || preg_match('~[^[:alpha:]]$~u', $name)) {
+            return $name; // empty name or name with trailing non-letter is left untouched
         }
         $name = mb_convert_case($name, MB_CASE_TITLE, 'UTF-8');
         $key = mb_strtolower($name, 'UTF-8');

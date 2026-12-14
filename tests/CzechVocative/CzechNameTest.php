@@ -128,6 +128,17 @@ class CzechNameTest extends TestCase
     /**
      * @test
      */
+    public function I_got_empty_string_for_empty_name()
+    {
+        self::assertSame('', $this->czechName->vocative(''));
+        self::assertSame('', $this->czechName->vocative(" \n\t "));
+        self::assertSame('', $this->czechName->vocative('', true));
+        self::assertSame('', $this->czechName->vocative('', false, true));
+    }
+
+    /**
+     * @test
+     */
     public function I_got_untouched_name_with_trailing_dot()
     {
         self::assertSame('Petr.', $this->czechName->vocative('Petr.'));
