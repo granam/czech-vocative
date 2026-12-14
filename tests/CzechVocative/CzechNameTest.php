@@ -124,4 +124,57 @@ class CzechNameTest extends TestCase
     {
         self::assertSame('Siemensi', $this->czechName->vocative("\n\t  siemens \n\t   "));
     }
+
+    /**
+     * @test
+     */
+    public function I_got_untouched_name_with_trailing_dot()
+    {
+        self::assertSame('Petr.', $this->czechName->vocative('Petr.'));
+    }
+
+    /**
+     * @test
+     */
+    public function I_got_vocalized_name_in_title_case_whatever_case_it_came_in()
+    {
+        self::assertSame('Petře', $this->czechName->vocative('PETR'));
+        self::assertSame('Petře', $this->czechName->vocative('pETR'));
+        self::assertSame('Ondřeji', $this->czechName->vocative('ONDŘEJ'));
+    }
+
+    /**
+     * @test
+     */
+    public function I_can_force_gender()
+    {
+        self::assertSame('Michale', $this->czechName->vocative('Michal', false));
+        self::assertSame('Michal', $this->czechName->vocative('Michal', true));
+    }
+
+    /**
+     * @test
+     */
+    public function I_can_force_woman_name_to_be_first_or_last_name()
+    {
+        self::assertSame('Ivanova', $this->czechName->vocative('Ivanova'));
+        self::assertSame('Ivanova', $this->czechName->vocative('Ivanova', true, true));
+        self::assertSame('Ivanovo', $this->czechName->vocative('Ivanova', true, false));
+    }
+
+    /**
+     * @test
+     */
+    public function I_got_only_last_word_of_full_name_vocalized()
+    {
+        self::assertSame('Jan Nováku', $this->czechName->vocative('Jan Novák'));
+    }
+
+    /**
+     * @test
+     */
+    public function I_got_untouched_double_barrelled_woman_last_name()
+    {
+        self::assertSame('Nováková-Dvořáková', $this->czechName->vocative('Nováková-Dvořáková'));
+    }
 }
