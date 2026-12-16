@@ -188,4 +188,18 @@ class CzechNameTest extends TestCase
     {
         self::assertSame('Nováková-Dvořáková', $this->czechName->vocative('Nováková-Dvořáková'));
     }
+
+    /**
+     * @test
+     */
+    public function White_space_around_a_name_does_not_matter(): void
+    {
+        foreach (['Nováková', 'Tereza', 'Ljubov', 'Yeva', 'Novák', 'Vova', 'Jan Novák', ''] as $name) {
+            foreach ([" $name", "$name ", "\t$name\r\n"] as $nameWithSpaces) {
+                self::assertSame($this->czechName->isMale($name), $this->czechName->isMale($nameWithSpaces), $name);
+                self::assertSame($this->czechName->vocative($name), $this->czechName->vocative($nameWithSpaces));
+            }
+        }
+        self::assertFalse($this->czechName->isMale('Nováková '));
+    }
 }

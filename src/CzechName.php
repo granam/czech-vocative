@@ -51,7 +51,7 @@ class CzechName
      */
     public function isMale(string $name): bool
     {
-        $name = mb_strtolower($name, 'UTF-8');
+        $name = mb_strtolower(trim($name), 'UTF-8');
 
         [, $sex] = $this->getMatchingSuffix(
             $name,
