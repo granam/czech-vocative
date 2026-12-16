@@ -213,6 +213,18 @@ class CzechNameTest extends TestCase
         self::assertSame('Ninel Kravčuk', $this->czechName->vocative('Ninel Kravčuk', null, true));
     }
 
+    #[Test]
+    public function White_space_around_a_name_does_not_matter(): void
+    {
+        foreach (['Nováková', 'Tereza', 'Ljubov', 'Yeva', 'Novák', 'Vova', 'Jan Novák', ''] as $name) {
+            foreach ([" $name", "$name ", "\t$name\r\n"] as $nameWithSpaces) {
+                self::assertSame($this->czechName->isMale($name), $this->czechName->isMale($nameWithSpaces), $name);
+                self::assertSame($this->czechName->vocative($name), $this->czechName->vocative($nameWithSpaces));
+            }
+        }
+        self::assertFalse($this->czechName->isMale('Nováková '));
+    }
+
     /**
      * Names already right in 3.0.0 are here too, to keep them so.
      */

@@ -116,7 +116,7 @@ class CzechName
      */
     public function isMale(string $name): bool
     {
-        $name = mb_strtolower($name, 'UTF-8');
+        $name = mb_strtolower(trim($name), 'UTF-8');
         $firstWord = explode(' ', $name)[0];
         $firstNameSex = self::FIRST_NAMES[$firstWord] ?? null;
         if ($firstNameSex === 'w' || ($firstNameSex === 'm' && $firstWord === $name)) {

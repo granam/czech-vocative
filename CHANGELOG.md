@@ -8,6 +8,7 @@
 - Men's last names like *Zelenskyj*, *Vysockij* and *Bilyj* stay unchanged, instead of *Zelenskyji*.
 - Women's last names like *Zelenskaja*, *Sadovaja*, *Chmelnycka* and *Vysocka* stay unchanged, instead of *Zelenskajo*.
 - Names ending with a letter of another script, such as Cyrillic, stay unchanged. They used to get a Latin *e* at the end.
+- `isMale()` ignores spaces around the name. *Nováková* with a space at the end used to be a man.
 
 ## 3.0.0 (2026-12-16)
 
