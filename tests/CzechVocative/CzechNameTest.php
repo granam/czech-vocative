@@ -232,6 +232,7 @@ class CzechNameTest extends TestCase
     #[TestWith(['Nataša Natašo, Světlana Světlano, Oksana Oksano, Olena Oleno, Iryna Iryno, Tetiana Tetiano'])]
     #[TestWith(['Natalija Natalijo, Nataliia Nataliio, Natalia Natalio, Yuliia Yuliio, Julija Julijo, Olha Olho'])]
     #[TestWith(['Ljudmyla Ljudmylo, Kateryna Kateryno, Anastasiia Anastasiio, Viktoriia Viktoriio, Yeva Yevo'])]
+    #[TestWith(['Anastaja Anastajo, Nastaja Nastajo'])]
     public function I_got_vocalized_ukrainian_woman_first_names(string $namesWithVocatives): void
     {
         foreach ($this->splitPairs($namesWithVocatives) as [$name, $vocative]) {
