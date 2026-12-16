@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.1.0 (unreleased)
+## 3.1.0 (2026-12-16)
 
 ### Fixed
 - Women's first names *Ljubov* (also *Liubov* and *Lyubov*), *Ninel* and *Asel* are recognized as women's and stay unchanged, instead of *Ljubove*, *Ninele* and *Asle*.
