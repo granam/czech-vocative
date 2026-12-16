@@ -19,6 +19,8 @@
 composer require granam/czech-vocative
 ```
 
+Potřebuje PHP 8.2 nebo novější. Na PHP 7.4 až 8.1 nainstaluje Composer verzi 2.2, která skloňuje stejně.
+
 ## Použití
 
 ```php
@@ -104,7 +106,7 @@ Testy běží v Dockeru na libovolné podporované verzi PHP, bez PHP na vašem 
 ```bash
 make ci             # vše, co běží v CI: make static + make test-all
 make test PHP=8.4   # testy na jedné verzi PHP
-make test-all       # testy na PHP 7.4 až 8.5
+make test-all       # testy na PHP 8.2 až 8.5
 make static         # ECS, PHPStan a Rector (jen kontrola)
 make ecs-fix        # opraví formátování kódu
 ```

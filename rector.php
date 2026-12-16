@@ -6,5 +6,5 @@ use Rector\Config\RectorConfig;
 
 return RectorConfig::configure()
     ->withPaths([__DIR__ . '/src', __DIR__ . '/tests'])
-    ->withPhpSets(php74: true)
+    ->withPhpSets(php82: true)
     ->withPreparedSets(codeQuality: true);

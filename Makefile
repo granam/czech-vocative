@@ -1,11 +1,11 @@
 PHP ?= 8.5
-PHP_VERSIONS := 7.4 8.0 8.1 8.2 8.3 8.4 8.5
+PHP_VERSIONS := 8.2 8.3 8.4 8.5
 # One vendor directory per PHP version, so switching versions needs no reinstall.
 VAR_DIR = var/php-$(PHP)
 DOCKER_RUN = docker run --rm --user $(shell id -u):$(shell id -g) --volume "$(CURDIR)":/app --workdir /app \
 	--env COMPOSER_VENDOR_DIR=$(VAR_DIR)/vendor
-# Composer runs in its own image (git and unzip included, which old Debian-based PHP images
-# can no longer install) and resolves dependencies for the target PHP through platform.php.
+# Composer runs in its own image (git and unzip included, which the PHP images lack)
+# and resolves dependencies for the target PHP through platform.php.
 COMPOSER_RUN = $(DOCKER_RUN) --env COMPOSER_HOME=/app/$(VAR_DIR)/composer-home \
 	--env COMPOSER_CACHE_DIR=/app/var/composer-cache --env COMPOSER_ROOT_VERSION=dev-master composer:2
 
@@ -17,7 +17,7 @@ help:
 	@echo "make static         ECS, PHPStan and Rector (dry run) on PHP $(PHP)"
 	@echo "make ecs-fix        fix the coding standard"
 	@echo "make ci             everything CI runs: make static + make test-all"
-	@echo "make shell PHP=7.4  open a shell in the PHP container"
+	@echo "make shell PHP=8.2  open a shell in the PHP container"
 
 install:
 	$(COMPOSER_RUN) composer config --global platform.php $(PHP).99

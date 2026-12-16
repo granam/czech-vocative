@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Granam\Tests\CzechVocative;
 
 use Granam\CzechVocative\CzechName;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class CzechNameTest extends TestCase
@@ -88,9 +89,7 @@ class CzechNameTest extends TestCase
         }
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_non_human_names(): void
     {
         self::assertSame('Androide', $this->czechName->vocative('android'));
@@ -98,9 +97,7 @@ class CzechNameTest extends TestCase
         self::assertSame('Apple', $this->czechName->vocative('apple'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_familiar_non_human_names(): void
     {
         self::assertSame('Androiďáku', $this->czechName->vocative('androiďák'));
@@ -109,25 +106,19 @@ class CzechNameTest extends TestCase
         self::assertSame('Fitnessačko', $this->czechName->vocative('fitnessačka'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_untouched_name_with_trailing_non_letter(): void
     {
         self::assertSame('nokia?!', $this->czechName->vocative('nokia?!'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_name_wrapped_by_white_spaces(): void
     {
         self::assertSame('Siemensi', $this->czechName->vocative("\n\t  siemens \n\t   "));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_empty_string_for_empty_name(): void
     {
         self::assertSame('', $this->czechName->vocative(''));
@@ -136,17 +127,13 @@ class CzechNameTest extends TestCase
         self::assertSame('', $this->czechName->vocative('', false, true));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_untouched_name_with_trailing_dot(): void
     {
         self::assertSame('Petr.', $this->czechName->vocative('Petr.'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_vocalized_name_in_title_case_whatever_case_it_came_in(): void
     {
         self::assertSame('Petře', $this->czechName->vocative('PETR'));
@@ -154,18 +141,14 @@ class CzechNameTest extends TestCase
         self::assertSame('Ondřeji', $this->czechName->vocative('ONDŘEJ'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_can_force_gender(): void
     {
         self::assertSame('Michale', $this->czechName->vocative('Michal', false));
         self::assertSame('Michal', $this->czechName->vocative('Michal', true));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_can_force_woman_name_to_be_first_or_last_name(): void
     {
         self::assertSame('Ivanova', $this->czechName->vocative('Ivanova'));
@@ -173,17 +156,13 @@ class CzechNameTest extends TestCase
         self::assertSame('Ivanovo', $this->czechName->vocative('Ivanova', true, false));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_only_last_word_of_full_name_vocalized(): void
     {
         self::assertSame('Jan Nováku', $this->czechName->vocative('Jan Novák'));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function I_got_untouched_double_barrelled_woman_last_name(): void
     {
         self::assertSame('Nováková-Dvořáková', $this->czechName->vocative('Nováková-Dvořáková'));

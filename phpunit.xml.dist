@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
-         bootstrap="./tests/tests_bootstrap.php" convertErrorsToExceptions="true"
-         convertNoticesToExceptions="true" convertWarningsToExceptions="true"
-         convertDeprecationsToExceptions="true" stopOnFailure="false"
-         processIsolation="false" backupGlobals="false" colors="true">
-    <coverage includeUncoveredFiles="true" processUncoveredFiles="false">
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="./tests/tests_bootstrap.php" colors="true" cacheDirectory="./var/phpunit"
+         failOnDeprecation="true" failOnPhpunitDeprecation="true" failOnNotice="true" failOnWarning="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true" displayDetailsOnPhpunitDeprecations="true"
+         displayDetailsOnTestsThatTriggerNotices="true" displayDetailsOnTestsThatTriggerWarnings="true">
+    <source>
         <include>
             <directory>./src</directory>
         </include>
-    </coverage>
+    </source>
     <testsuites>
         <testsuite name="all">
             <directory>./tests</directory>

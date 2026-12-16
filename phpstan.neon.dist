@@ -1,6 +1,6 @@
 parameters:
     level: max
-    phpVersion: 70400
+    phpVersion: 80200
     paths:
         - src
         - tests

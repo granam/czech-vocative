@@ -21,7 +21,6 @@ return ECSConfig::configure()
         'imports_order' => ['class', 'function', 'const'],
         'sort_algorithm' => 'alpha',
     ])
-    // Trailing commas in parameter lists and match need PHP 8.0, the library still supports PHP 7.4.
     ->withConfiguredRule(TrailingCommaInMultilineFixer::class, [
-        'elements' => ['arguments', 'array_destructuring', 'arrays'],
+        'elements' => ['arguments', 'array_destructuring', 'arrays', 'match', 'parameters'],
     ]);
