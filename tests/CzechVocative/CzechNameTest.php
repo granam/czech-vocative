@@ -6,6 +6,7 @@ namespace Granam\Tests\CzechVocative;
 
 use Granam\CzechVocative\CzechName;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 
 class CzechNameTest extends TestCase
@@ -166,5 +167,122 @@ class CzechNameTest extends TestCase
     public function I_got_untouched_double_barrelled_woman_last_name(): void
     {
         self::assertSame('Nováková-Dvořáková', $this->czechName->vocative('Nováková-Dvořáková'));
+    }
+
+    #[Test]
+    public function I_got_untouched_woman_first_name_ending_with_a_consonant(): void
+    {
+        foreach (['Ljubov', 'Liubov', 'Lyubov', 'Ninel', 'Asel'] as $name) {
+            self::assertFalse($this->czechName->isMale($name), $name);
+            self::assertSame($name, $this->czechName->vocative($name));
+            self::assertSame($name, $this->czechName->vocative(mb_strtoupper($name)));
+        }
+        self::assertSame('Ljubov Melnyk', $this->czechName->vocative('Ljubov Melnyk'));
+        self::assertSame('Melnyk Ljubov', $this->czechName->vocative('Melnyk Ljubov'));
+        self::assertSame('Ninel Kravčuk', $this->czechName->vocative('Ninel Kravčuk'));
+    }
+
+    #[Test]
+    public function Names_similar_to_woman_first_names_stay_masculine(): void
+    {
+        self::assertSame('Petrove', $this->czechName->vocative('Petrov'));
+        self::assertSame('Karle', $this->czechName->vocative('Karel'));
+        self::assertSame('Kasle', $this->czechName->vocative('Kasel'));
+        self::assertTrue($this->czechName->isMale('Kasel'));
+        foreach (['Kyj' => 'Kyji', 'Kij' => 'Kiji', 'Serhyj' => 'Serhyji', 'Nycka' => 'Nycko', 'Bogoljubov' => 'Bogoljubove', 'Nikolaj Bogolyubov' => 'Nikolaj Bogolyubove'] as $name => $vocative) {
+            self::assertTrue($this->czechName->isMale($name), $name);
+            self::assertSame($vocative, $this->czechName->vocative($name));
+        }
+    }
+
+    #[Test]
+    public function First_name_used_as_last_name_does_not_change_the_gender(): void
+    {
+        self::assertTrue($this->czechName->isMale('Jan Asel'));
+        self::assertSame('Jan Asle', $this->czechName->vocative('Jan Asel'));
+        self::assertSame('Karel Ninele', $this->czechName->vocative('Karel Ninel'));
+        self::assertFalse($this->czechName->isMale('Jana Vova'));
+        self::assertSame('Jana Vova', $this->czechName->vocative('Jana Vova'));
+        self::assertFalse($this->czechName->isMale('Vova Nováková'));
+        self::assertSame('Vova Nováková', $this->czechName->vocative('Vova Nováková'));
+        self::assertSame('Vova Petrenko', $this->czechName->vocative('Vova Petrenko'));
+        self::assertSame('Petr Yeva', $this->czechName->vocative('Petr Yeva'));
+        self::assertSame('Vova', $this->czechName->vocative('Vova', true));
+        self::assertSame('Vova', $this->czechName->vocative('Vova', null, true));
+        self::assertSame('Asle', $this->czechName->vocative('Asel', null, true));
+        self::assertSame('Ninel Kravčuk', $this->czechName->vocative('Ninel Kravčuk', null, true));
+    }
+
+    /**
+     * Names already right in 3.0.0 are here too, to keep them so.
+     */
+    #[Test]
+    #[TestWith(['Nataša Natašo, Světlana Světlano, Oksana Oksano, Olena Oleno, Iryna Iryno, Tetiana Tetiano'])]
+    #[TestWith(['Natalija Natalijo, Nataliia Nataliio, Natalia Natalio, Yuliia Yuliio, Julija Julijo, Olha Olho'])]
+    #[TestWith(['Ljudmyla Ljudmylo, Kateryna Kateryno, Anastasiia Anastasiio, Viktoriia Viktoriio, Yeva Yevo'])]
+    public function I_got_vocalized_ukrainian_woman_first_names(string $namesWithVocatives): void
+    {
+        foreach ($this->splitPairs($namesWithVocatives) as [$name, $vocative]) {
+            self::assertFalse($this->czechName->isMale($name), $name);
+            self::assertSame($vocative, $this->czechName->vocative($name));
+        }
+    }
+
+    #[Test]
+    #[TestWith(['Oleksandr Oleksandře, Serhij Serhiji, Andrij Andriji, Andrii Andrii, Volodymyr Volodymyre'])]
+    #[TestWith(['Mykola Mykolo, Dmytro Dmytro, Ihor Ihore, Oleh Olehu, Petro Petro, Vasyl Vasyle, Vova Vovo'])]
+    #[TestWith(['Ševčenko Ševčenko, Kravčuk Kravčuku, Melnyk Melnyku, Bondar Bondare'])]
+    public function I_got_vocalized_ukrainian_man_names(string $namesWithVocatives): void
+    {
+        foreach ($this->splitPairs($namesWithVocatives) as [$name, $vocative]) {
+            self::assertTrue($this->czechName->isMale($name), $name);
+            self::assertSame($vocative, $this->czechName->vocative($name));
+        }
+    }
+
+    #[Test]
+    public function I_got_untouched_last_names_declined_as_adjectives(): void
+    {
+        foreach (['Zelenskyj', 'Zelenskij', 'Zelenskiy', 'Zelenskyi', 'Chmelnyckyj', 'Vysockij', 'Bilyj', 'Sadovyj', 'Čornyj', 'Tolstyj'] as $name) {
+            self::assertTrue($this->czechName->isMale($name), $name);
+            self::assertSame($name, $this->czechName->vocative($name));
+        }
+        foreach (['Zelenska', 'Zelenskaja', 'Vysockaja', 'Bilaja', 'Sadovaja', 'Tolstaja', 'Chmelnycka', 'Vysocka'] as $name) {
+            self::assertFalse($this->czechName->isMale($name), $name);
+            self::assertSame($name, $this->czechName->vocative($name));
+        }
+    }
+
+    #[Test]
+    public function I_got_vocalized_czech_names_written_without_diacritics(): void
+    {
+        self::assertSame('Ruzicko', $this->czechName->vocative('Ruzicka'));
+        self::assertSame('Hrdlicko', $this->czechName->vocative('Hrdlicka'));
+        self::assertSame('Kocko', $this->czechName->vocative('Kocka'));
+    }
+
+    #[Test]
+    public function I_got_untouched_name_in_other_than_latin_script(): void
+    {
+        foreach (['Оксана', 'Олександр', 'Микола', 'НАТАЛІЯ', 'Jan Шевченко', '王'] as $name) {
+            foreach ([null, true, false] as $isWoman) {
+                self::assertSame($name, $this->czechName->vocative($name, $isWoman));
+            }
+        }
+    }
+
+    /**
+     * @return list<array{string, string}> names and their expected vocatives
+     */
+    private function splitPairs(string $namesWithVocatives): array
+    {
+        $pairs = [];
+        foreach (explode(', ', $namesWithVocatives) as $nameWithVocative) {
+            $pair = explode(' ', $nameWithVocative);
+            self::assertCount(2, $pair, $nameWithVocative);
+            $pairs[] = [$pair[0], $pair[1]];
+        }
+
+        return $pairs;
     }
 }

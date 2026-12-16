@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 (unreleased)
+
+### Fixed
+- Women's first names *Ljubov* (also *Liubov* and *Lyubov*), *Ninel* and *Asel* are recognized as women's and stay unchanged, instead of *Ljubove*, *Ninele* and *Asle*.
+- *Yeva* becomes *Yevo* and *Vova* becomes *Vovo*, instead of staying unchanged.
+- Men's last names like *Zelenskyj*, *Vysockij* and *Bilyj* stay unchanged, instead of *Zelenskyji*.
+- Women's last names like *Zelenskaja*, *Sadovaja*, *Chmelnycka* and *Vysocka* stay unchanged, instead of *Zelenskajo*.
+- Names ending with a letter of another script, such as Cyrillic, stay unchanged. They used to get a Latin *e* at the end.
+
 ## 3.0.0 (2026-12-16)
 
 ### Changed

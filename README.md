@@ -19,7 +19,7 @@
 composer require granam/czech-vocative
 ```
 
-Potřebuje PHP 8.2 nebo novější. Na PHP 7.4 až 8.1 nainstaluje Composer verzi 2.2, která skloňuje stejně.
+Potřebuje PHP 8.2 nebo novější. Na PHP 7.4 až 8.1 nainstaluje Composer verzi 2.2, která nemá opravy jmen z verze 3.1 a novějších.
 
 ## Použití
 
