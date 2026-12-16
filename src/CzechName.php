@@ -7,6 +7,71 @@ namespace Granam\CzechVocative;
 class CzechName
 {
     /**
+     * First names the imported suffixes get wrong. Whole names, as suffixes they would change Petrov or Kasel too.
+     * Some are last names as well (Jan Asel, Jana Vova), so they count only as the first or the only word.
+     */
+    private const FIRST_NAMES = [
+        'asel' => 'w',
+        'liubov' => 'w',
+        'ljubov' => 'w',
+        'lyubov' => 'w',
+        'ninel' => 'w',
+        'vova' => 'm',
+        'yeva' => 'w',
+    ];
+
+    /**
+     * Additions to the imported suffixes, kept here because the import overwrites its files.
+     * Plain -yj or -kij would change Kyj and Kij too, plain -cka Ruzicka (Růžička without diacritics).
+     * The leading space means a whole word, because Bogoljubov is a man's last name.
+     */
+    private const ADDED_SUFFIXES = [
+        'man_suffixes' => [
+            'bilyj' => 'bilyj',
+            'ckij' => 'ckij',
+            'ckiy' => 'ckiy',
+            'ckyj' => 'ckyj',
+            'ornyj' => 'ornyj',
+            'ovyj' => 'ovyj',
+            'skij' => 'skij',
+            'skiy' => 'skiy',
+            'skyj' => 'skyj',
+            'styj' => 'styj',
+        ],
+        'man_vs_woman_suffixes' => [
+            ' liubov' => 'w',
+            ' ljubov' => 'w',
+            ' lyubov' => 'w',
+            'bilaja' => 'w',
+            'ckaja' => 'w',
+            'elnycka' => 'w',
+            'nastaja' => 'w',
+            'olstaja' => 'w',
+            'ovaja' => 'w',
+            'skaja' => 'w',
+            'vysocka' => 'w',
+        ],
+        'woman_first_vs_last_name_suffixes' => [
+            'bilaja' => 'l',
+            'ckaja' => 'l',
+            'elnycka' => 'l',
+            'olstaja' => 'l',
+            'ovaja' => 'l',
+            'skaja' => 'l',
+            'vysocka' => 'l',
+        ],
+    ];
+
+    /** @var array<string, string>|null */
+    private ?array $manSuffixes = null;
+
+    /** @var array<string, string>|null */
+    private ?array $manVsWomanSuffixes = null;
+
+    /** @var array<string, string>|null */
+    private ?array $womanFirstVsLastNameSuffixes = null;
+
+    /**
      * Vrací jméno vyskloňované do 5. pádu
      * @param string $name Jméno v původním tvaru
      * @param boolean|null $isWoman
@@ -16,13 +81,14 @@ class CzechName
     public function vocative(string $name, ?bool $isWoman = null, ?bool $isLastName = null): string
     {
         $name = trim($name);
-        if ($name === '' || preg_match('~[^[:alpha:]]$~u', $name)) {
-            return $name; // empty name or name with trailing non-letter is left untouched
+        if ($name === '' || preg_match('~([^[:alpha:]]|[^\p{Latin}])$~u', $name)) {
+            return $name; // empty name or name with trailing non-letter or non-latin letter is left untouched
         }
         $name = mb_convert_case($name, MB_CASE_TITLE, 'UTF-8');
         $key = mb_strtolower($name, 'UTF-8');
 
-        $isWoman ??= !$this->isMale($key);
+        $isOnlyLastName = $isLastName === true && isset(self::FIRST_NAMES[$key]);
+        $isWoman ??= !($isOnlyLastName ? $this->hasMaleSuffix($key) : $this->isMale($key));
 
         if ($isWoman) {
             if ($isLastName === null) {
@@ -31,7 +97,7 @@ class CzechName
                     $this->getWomanFirstVsLastNameSuffixes(),
                 );
 
-                $isLastName = $type === 'l';
+                $isLastName = $type === 'l' && (self::FIRST_NAMES[$key] ?? null) !== 'w';
             }
 
             if ($isLastName) {
@@ -52,7 +118,17 @@ class CzechName
     public function isMale(string $name): bool
     {
         $name = mb_strtolower(trim($name), 'UTF-8');
+        $firstWord = explode(' ', $name)[0];
+        $firstNameSex = self::FIRST_NAMES[$firstWord] ?? null;
+        if ($firstNameSex === 'w' || ($firstNameSex === 'm' && $firstWord === $name)) {
+            return $firstNameSex === 'm';
+        }
 
+        return $this->hasMaleSuffix($name);
+    }
+
+    private function hasMaleSuffix(string $name): bool
+    {
         [, $sex] = $this->getMatchingSuffix(
             $name,
             $this->getManVsWomanSuffixes(),
@@ -107,21 +183,14 @@ class CzechName
         return ['', $suffixes['']];
     }
 
-    /** @var array<string, string>|null */
-    private ?array $_manSuffixes = null;
-    /** @var array<string, string>|null */
-    private ?array $_manVsWomanSuffixes = null;
-    /** @var array<string, string>|null */
-    private ?array $_womanFirstVsLastSuffixes = null;
-
     /**
      * @return array<string, string>
      */
     private function getManSuffixes(): array
     {
-        $this->_manSuffixes ??= $this->readSuffixes('man_suffixes');
+        $this->manSuffixes ??= $this->readSuffixes('man_suffixes');
 
-        return $this->_manSuffixes;
+        return $this->manSuffixes;
     }
 
     /**
@@ -140,7 +209,7 @@ class CzechName
         }
 
         /** @var array<string, string> $suffixes */
-        return $suffixes;
+        return self::ADDED_SUFFIXES[$file] + $suffixes;
     }
 
     /**
@@ -148,9 +217,9 @@ class CzechName
      */
     private function getManVsWomanSuffixes(): array
     {
-        $this->_manVsWomanSuffixes ??= $this->readSuffixes('man_vs_woman_suffixes');
+        $this->manVsWomanSuffixes ??= $this->readSuffixes('man_vs_woman_suffixes');
 
-        return $this->_manVsWomanSuffixes;
+        return $this->manVsWomanSuffixes;
     }
 
     /**
@@ -158,8 +227,8 @@ class CzechName
      */
     private function getWomanFirstVsLastNameSuffixes(): array
     {
-        $this->_womanFirstVsLastSuffixes ??= $this->readSuffixes('woman_first_vs_last_name_suffixes');
+        $this->womanFirstVsLastNameSuffixes ??= $this->readSuffixes('woman_first_vs_last_name_suffixes');
 
-        return $this->_womanFirstVsLastSuffixes;
+        return $this->womanFirstVsLastNameSuffixes;
     }
 }
