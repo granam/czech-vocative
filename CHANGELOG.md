@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0 (unreleased)
+## 3.0.0 (2026-12-16)
 
 ### Changed
 - PHP 8.2 or newer is required. Composer installs version 2.2 on PHP 7.4 to 8.1.
