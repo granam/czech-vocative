@@ -13,9 +13,14 @@
 ## 3.0.0 (2026-12-16)
 
 ### Changed
-- PHP 8.2 or newer is required. Composer installs version 2.2 on PHP 7.4 to 8.1.
+- PHP 8.2 or newer is required. Composer installs version 2 on PHP 7.4 to 8.1.
 
 The results are the same as in 2.2.1 and there is nothing to change in your code.
+
+## 2.3.0 (2026-12-16)
+
+### Fixed
+- The same fixes as in 3.1.0, for PHP 7.4 and newer.
 
 ## 2.2.1 (2026-12-14)
 
