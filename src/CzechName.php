@@ -6,6 +6,15 @@ namespace Granam\CzechVocative;
 
 class CzechName
 {
+    /** @var array<string, string>|null */
+    private ?array $manSuffixes = null;
+
+    /** @var array<string, string>|null */
+    private ?array $manVsWomanSuffixes = null;
+
+    /** @var array<string, string>|null */
+    private ?array $womanFirstVsLastNameSuffixes = null;
+
     /**
      * Vrací jméno vyskloňované do 5. pádu
      * @param string $name Jméno v původním tvaru
@@ -107,21 +116,14 @@ class CzechName
         return ['', $suffixes['']];
     }
 
-    /** @var array<string, string>|null */
-    private ?array $_manSuffixes = null;
-    /** @var array<string, string>|null */
-    private ?array $_manVsWomanSuffixes = null;
-    /** @var array<string, string>|null */
-    private ?array $_womanFirstVsLastSuffixes = null;
-
     /**
      * @return array<string, string>
      */
     private function getManSuffixes(): array
     {
-        $this->_manSuffixes ??= $this->readSuffixes('man_suffixes');
+        $this->manSuffixes ??= $this->readSuffixes('man_suffixes');
 
-        return $this->_manSuffixes;
+        return $this->manSuffixes;
     }
 
     /**
@@ -148,9 +150,9 @@ class CzechName
      */
     private function getManVsWomanSuffixes(): array
     {
-        $this->_manVsWomanSuffixes ??= $this->readSuffixes('man_vs_woman_suffixes');
+        $this->manVsWomanSuffixes ??= $this->readSuffixes('man_vs_woman_suffixes');
 
-        return $this->_manVsWomanSuffixes;
+        return $this->manVsWomanSuffixes;
     }
 
     /**
@@ -158,8 +160,8 @@ class CzechName
      */
     private function getWomanFirstVsLastNameSuffixes(): array
     {
-        $this->_womanFirstVsLastSuffixes ??= $this->readSuffixes('woman_first_vs_last_name_suffixes');
+        $this->womanFirstVsLastNameSuffixes ??= $this->readSuffixes('woman_first_vs_last_name_suffixes');
 
-        return $this->_womanFirstVsLastSuffixes;
+        return $this->womanFirstVsLastNameSuffixes;
     }
 }
